@@ -246,5 +246,6 @@ session_start();
             <div class="copyright">&copy; <?php echo date('Y'); ?> Order Desk. Haki zote zimehifadhiwa.</div>
         </div>
     </footer>
+<?php include 'chat_widget.php'; ?>
 </body>
 </html>

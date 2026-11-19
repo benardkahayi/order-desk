@@ -356,5 +356,6 @@ session_start();
         });
     }
     </script>
+<?php include 'chat_widget.php'; ?>
 </body>
 </html>

@@ -532,5 +532,6 @@ foreach ($all_orders as $order) {
         setInterval(updateTime, 60000);
     });
     </script>
+<?php include 'chat_widget.php'; ?>
 </body>
 </html>
