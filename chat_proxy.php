@@ -155,7 +155,7 @@ curl_setopt_array($ch, [
     CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
     CURLOPT_HTTPHEADER => [
         'Content-Type: application/json',
-        'X-AB-Store-Key: ' . AI_SERVICE_KEY,
+        'X-API-Key: ' . AI_SERVICE_KEY,
     ],
     CURLOPT_RETURNTRANSFER => true,
     CURLOPT_CONNECTTIMEOUT => 10,
