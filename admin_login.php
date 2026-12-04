@@ -143,8 +143,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <p class="text-muted small">
                 <i class="fas fa-shield-alt me-1"></i>
                 Panel hii inaweza kufikiwa na wataalamu tu.
-                <br>
-                <strong>Default Credentials:</strong> admin / admin123
             </p>
         </div>
     </div>

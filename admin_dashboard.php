@@ -20,6 +20,15 @@ $recent_orders = $conn->query("
     ORDER BY o.date_created DESC 
     LIMIT 5
 ")->fetchAll();
+
+// Counts from the AB Store AI service (sourcing requests, support cases). Skipped
+// when the AI is not configured; a failure only hides this row.
+$ai_summary = null;
+if (is_file(__DIR__ . '/ai_config.php') || is_file(dirname(__DIR__) . '/ai_config.php')) {
+    require_once __DIR__ . '/ai_admin_lib.php';
+    [$ai_code, $ai_data] = ai_admin_call('GET', '/summary');
+    $ai_summary = ai_error($ai_code) === null ? $ai_data : null;
+}
 ?>
 
 <!DOCTYPE html>
@@ -125,6 +134,18 @@ $recent_orders = $conn->query("
                 <a href="refunds.php">
                     <i class="fas fa-undo me-2"></i> Rudi Fedha
                 </a>
+                <a href="ai_requests.php">
+                    <i class="fas fa-search me-2"></i> Maombi ya Bidhaa (AI)
+                </a>
+                <a href="ai_cases.php">
+                    <i class="fas fa-headset me-2"></i> Msaada kwa Wateja (AI)
+                </a>
+                <a href="ai_handoffs.php">
+                    <i class="fas fa-envelope me-2"></i> Maombi kwa Email (AI)
+                </a>
+                <a href="ai_feedback.php">
+                    <i class="fas fa-comment-dots me-2"></i> Maoni kuhusu AI
+                </a>
                 <hr class="bg-light">
                 <a href="../admin_logout.php" class="text-danger">
                     <i class="fas fa-sign-out-alt me-2"></i> Ondoka
@@ -143,6 +164,25 @@ $recent_orders = $conn->query("
                 <?php echo date('l, j F Y'); ?>
             </div>
         </div>
+
+        <?php if ($ai_summary): ?>
+        <!-- AI assistant: requests waiting for staff -->
+        <div class="row mb-2">
+            <div class="col-md-4 mb-3"><a class="card stat-card text-decoration-none" href="ai_cases.php"><div class="card-body">
+                <h6 class="text-muted">Msaada unaosubiri (AI)</h6>
+                <h3 class="text-danger mb-0"><?= (int) ($ai_summary['support_cases']['open'] + $ai_summary['support_cases']['in_progress']) ?>
+                    <?php if ($ai_summary['priority_open']): ?><span class="badge bg-warning text-dark fs-6"><?= (int) $ai_summary['priority_open'] ?> haraka</span><?php endif; ?></h3>
+            </div></a></div>
+            <div class="col-md-4 mb-3"><a class="card stat-card text-decoration-none" href="ai_requests.php?status=new"><div class="card-body">
+                <h6 class="text-muted">Maombi mapya ya bidhaa (AI)</h6>
+                <h3 class="text-primary mb-0"><?= (int) $ai_summary['sourcing']['new'] ?></h3>
+            </div></a></div>
+            <div class="col-md-4 mb-3"><a class="card stat-card text-decoration-none" href="ai_handoffs.php"><div class="card-body">
+                <h6 class="text-muted">Maombi kwa email (AI)</h6>
+                <h3 class="text-secondary mb-0"><?= (int) ($ai_summary['open_email_handoffs'] ?? 0) ?></h3>
+            </div></a></div>
+        </div>
+        <?php endif; ?>
 
         <!-- Stats Cards -->
         <div class="row mb-4">
